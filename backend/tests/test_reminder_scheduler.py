@@ -124,7 +124,6 @@ def test_trigger_reminder_updates_and_starts_alarm():
     reminder = make_reminder()
 
     with (
-        patch.object(rs.current_session_id, "get", return_value=None),
         patch.object(rs, "get_reminder", return_value=reminder),
         patch.object(rs, "mark_reminder_triggered", return_value=True),
         patch.object(rs, "start_alarm_sound") as start_alarm,
