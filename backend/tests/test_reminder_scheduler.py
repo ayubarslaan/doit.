@@ -175,7 +175,7 @@ def test_start_alarm_sound_plays_only_for_first_active_alarm():
 
 
 def test_duplicate_alarm_does_not_play_sound_again():
-    with patch.object(rs.winsound, "PlaySound") as play_sound:
+    with patch.object(rs, "IS_WINDOWS", True), patch.object(rs.winsound, "PlaySound") as play_sound:
         rs.start_alarm_sound("one")
         rs.start_alarm_sound("one")
 
@@ -197,7 +197,7 @@ def test_stop_alarm_sound_keeps_shared_sound_for_remaining_alarms():
 def test_stop_last_alarm_stops_shared_sound():
     rs.active_alarm_ids.add("one")
 
-    with patch.object(rs.winsound, "PlaySound") as play_sound:
+    with patch.object(rs, "IS_WINDOWS", True), patch.object(rs.winsound, "PlaySound") as play_sound:
         result = rs.stop_alarm_sound("one")
 
     assert result is True
