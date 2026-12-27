@@ -6,7 +6,13 @@ from pathlib import Path
 try:
     import winsound
 except ImportError:
-    winsound = None
+    class _UnavailableWinSound:
+        SND_FILENAME = 0
+        @staticmethod
+        def PlaySound(*args, **kwargs):
+            raise OSError("Local Windows audio playback is unavailable.")
+    winsound = _UnavailableWinSound()
+_LOCAL_PLAYBACK_AVAILABLE = os.name == "nt" and winsound.__class__.__name__ != "_UnavailableWinSound"
 
 from app.core.config import SARVAM_TTS_SPEAKER
 from app.integrations.sarvam import synthesize_speech
@@ -24,7 +30,7 @@ def play_audio(audio_bytes: bytes) -> bool:
     """Play locally on Windows; cloud deployments return audio to the browser."""
     if not audio_bytes:
         raise ValueError("Audio data cannot be empty.")
-    if winsound is None or os.name != "nt":
+    if not _LOCAL_PLAYBACK_AVAILABLE:
         logger.info("Local playback unavailable; use browser audio playback.")
         return False
     temporary_path = None
