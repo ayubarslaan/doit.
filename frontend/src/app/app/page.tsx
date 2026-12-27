@@ -610,7 +610,7 @@ const activeAudioRef = useRef<HTMLAudioElement | null>(null);
     };
 
     checkBackend();
-  }, [API_URL]);
+  });
 
 const loadRecommendations = useCallback(async () => {
   try {
