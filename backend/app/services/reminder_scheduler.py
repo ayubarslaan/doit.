@@ -145,7 +145,7 @@ def trigger_session_reminder(session_id: str, reminder_id: str):
 
 
 def scan_active_sessions():
-    for session_id in (session_ids if session_ids is not None else session_registry.active_ids()):
+    for session_id in session_registry.active_ids():
         token = current_session_id.set(session_id)
         try:
             scan_for_recommendations()
