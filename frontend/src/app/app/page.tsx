@@ -581,10 +581,9 @@ const activeAudioRef = useRef<HTMLAudioElement | null>(null);
         .catch(() => setGoogleNotice("Google connection could not be confirmed. Please reconnect."));
     } else if (connected === "0") {
       // Reflect the OAuth redirect result in the UI.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setGoogleNotice("Google connection could not be completed. Please try again.");
     }
-  });
+  }, []);
 
   useEffect(() => {
     if (!googleNotice) return;
@@ -813,7 +812,7 @@ const speakOpeningGreeting = useCallback((key: string) => {
   }).catch(() => {
     setGreetingSpeechStatus("unavailable");
   });
-}, [ensureConversation, speakOpeningGreeting]);
+}, []);
 
 useEffect(() => {
   if (openingStartedRef.current) return;
@@ -837,7 +836,7 @@ useEffect(() => {
       emitCompanionEvent({ type: "ERROR" });
     }
   })();
-}, []);
+}, [ensureConversation, speakOpeningGreeting]);
 
 const analyzeEmailInCompanion = async (_email: string, messageId: string) => {
   setShowOpeningGreeting(false);
@@ -1323,8 +1322,7 @@ const getVoiceController = () => {
         setVoiceError(nextContext.error);
       }
     },
-    onTranscript: (text) => {
-    },
+    onTranscript: () => {},
     onError: (message) => {
       setVoiceError(message);
     },
