@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description: "Stop putting it off. Let's DoIt. Meet your everyday productivity companion, here to turn conversations into completed tasks.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
