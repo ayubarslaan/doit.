@@ -38,13 +38,14 @@ from app.services.sessions import current_session_id, session_registry
 scheduler = BackgroundScheduler(timezone=ZoneInfo("Asia/Kolkata"))
 ALARM_SOUND_PATH = r"C:\WINDOWS\Media\Alarm01.wav"
 active_alarm_ids: set[str] = set()
+IS_WINDOWS = os.name == "nt"
 
 
 def start_alarm_sound(reminder_id: str):
     if reminder_id in active_alarm_ids:
         return
     active_alarm_ids.add(reminder_id)
-    if len(active_alarm_ids) == 1 and winsound is not None and os.name == "nt":
+    if len(active_alarm_ids) == 1 and IS_WINDOWS
         try:
             winsound.PlaySound(ALARM_SOUND_PATH, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_LOOP)
         except Exception:
@@ -60,7 +61,7 @@ def stop_alarm_sound(reminder_id: str | None = None):
         active_alarm_ids.remove(reminder_id)
     else:
         return False
-    if not active_alarm_ids and winsound is not None and os.name == "nt":
+    if not active_alarm_ids and IS_WINDOWS
         try:
             winsound.PlaySound(None, 0)
         except Exception:
@@ -84,8 +85,8 @@ def trigger_reminder(reminder_id: str):
     reminder = get_reminder(reminder_id)
     if not reminder:
         return
-    session_id = current_session_id.get() or "session"
-    alarm_id = f"{session_id}:{reminder_id}"
+    session_id = current_session_id.get()
+    alarm_id = f"{session_id}:{reminder_id}" if session_id else reminder_id
     if mark_reminder_triggered(reminder_id):
         start_alarm_sound(alarm_id)
         _show_notification(reminder["title"])
@@ -113,13 +114,13 @@ def schedule_reminder(reminder: dict):
     else:
         trigger = "date"
     session_id = current_session_id.get()
-    if not session_id:
-        return
+    callback = trigger_session_reminder if session_id else trigger_reminder
+    args = [session_id, reminder["id"]] if session_id else [reminder["id"]]
+    job_id = f"{session_id}:{reminder['id']}" if session_id else reminder["id"]
     scheduler.add_job(
-        trigger_session_reminder, trigger=trigger,
+        callback, trigger=trigger,
         **({"run_date": scheduled_at} if trigger == "date" else {}),
-        args=[session_id, reminder["id"]], id=f"{session_id}:{reminder['id']}",
-        replace_existing=True, misfire_grace_time=None,
+        args=args, id=job_id, replace_existing=True, misfire_grace_time=None,
     )
 
 
@@ -144,7 +145,7 @@ def trigger_session_reminder(session_id: str, reminder_id: str):
 
 
 def scan_active_sessions():
-    for session_id in session_registry.active_ids():
+    for session_id in (session_ids if session_ids is not None else session_registry.active_ids()):
         token = current_session_id.set(session_id)
         try:
             scan_for_recommendations()
@@ -154,7 +155,7 @@ def scan_active_sessions():
             current_session_id.reset(token)
 
 
-def restore_scheduled_reminders():
+def restore_scheduled_reminders(session_ids=None):
     """Re-register scheduled reminders after a backend restart."""
     for session_id in session_registry.active_ids():
         token = current_session_id.set(session_id)
@@ -171,8 +172,8 @@ def restore_scheduled_reminders():
 def start_reminder_scheduler():
     if scheduler.running:
         return
-    session_registry.restore_all()
-    restore_scheduled_reminders()
+    restored_sessions = session_registry.restore_all()
+    restore_scheduled_reminders(restored_sessions)
     schedule_proactive_scan()
     scheduler.start()
 
