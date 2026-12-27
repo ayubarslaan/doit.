@@ -45,7 +45,7 @@ def start_alarm_sound(reminder_id: str):
     if reminder_id in active_alarm_ids:
         return
     active_alarm_ids.add(reminder_id)
-    if len(active_alarm_ids) == 1 and IS_WINDOWS
+    if len(active_alarm_ids) == 1 and IS_WINDOWS:
         try:
             winsound.PlaySound(ALARM_SOUND_PATH, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_LOOP)
         except Exception:
@@ -61,7 +61,7 @@ def stop_alarm_sound(reminder_id: str | None = None):
         active_alarm_ids.remove(reminder_id)
     else:
         return False
-    if not active_alarm_ids and IS_WINDOWS
+    if not active_alarm_ids and IS_WINDOWS:
         try:
             winsound.PlaySound(None, 0)
         except Exception:
