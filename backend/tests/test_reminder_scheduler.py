@@ -1,6 +1,5 @@
 from datetime import datetime, timedelta, timezone
-from unittest.mock import MagicMock, patch
-from unittest.mock import MagicMock, PropertyMock, patch
+from unittest.mock import PropertyMock, patch
 
 import pytest
 
@@ -92,13 +91,14 @@ def test_start_scheduler_loads_pending_reminders():
             new_callable=PropertyMock,
             return_value=False,
         ),
-        patch.object(rs, "list_reminders", return_value=[reminder]),
-        patch.object(rs, "schedule_reminder") as schedule,
+        patch.object(rs.session_registry, "restore_all", return_value=("restored-session",)),
+        patch.object(rs, "restore_scheduled_reminders") as restore,
+        patch.object(rs, "schedule_proactive_scan"),
         patch.object(rs.scheduler, "start") as start,
     ):
         rs.start_reminder_scheduler()
 
-    schedule.assert_called_once_with(reminder)
+    restore.assert_called_once_with(("restored-session",))
     start.assert_called_once()
 
 
@@ -110,12 +110,12 @@ def test_start_scheduler_does_nothing_when_already_running():
             new_callable=PropertyMock,
             return_value=True,
         ),
-        patch.object(rs, "list_reminders") as list_reminders,
+        patch.object(rs.session_registry, "restore_all") as restore_all,
         patch.object(rs.scheduler, "start") as start,
     ):
         rs.start_reminder_scheduler()
 
-    list_reminders.assert_not_called()
+    restore_all.assert_not_called()
     start.assert_not_called()
 
 
@@ -124,6 +124,7 @@ def test_trigger_reminder_updates_and_starts_alarm():
     reminder = make_reminder()
 
     with (
+        patch.object(rs.current_session_id, "get", return_value=None),
         patch.object(rs, "get_reminder", return_value=reminder),
         patch.object(rs, "mark_reminder_triggered", return_value=True),
         patch.object(rs, "start_alarm_sound") as start_alarm,
@@ -165,7 +166,7 @@ def test_trigger_does_not_start_alarm_if_database_update_fails():
 
 
 def test_start_alarm_sound_plays_only_for_first_active_alarm():
-    with patch.object(rs.winsound, "PlaySound") as play_sound:
+    with patch.object(rs, "IS_WINDOWS", True), patch.object(rs.winsound, "PlaySound") as play_sound:
         rs.start_alarm_sound("one")
         rs.start_alarm_sound("two")
 
@@ -185,7 +186,7 @@ def test_duplicate_alarm_does_not_play_sound_again():
 def test_stop_alarm_sound_keeps_shared_sound_for_remaining_alarms():
     rs.active_alarm_ids.update({"one", "two"})
 
-    with patch.object(rs.winsound, "PlaySound") as play_sound:
+    with patch.object(rs, "IS_WINDOWS", True), patch.object(rs.winsound, "PlaySound") as play_sound:
         result = rs.stop_alarm_sound("one")
 
     assert result is True
@@ -240,7 +241,7 @@ def test_schedule_proactive_scan():
 
     args, kwargs = add_job.call_args
 
-    assert args == (rs.scan_for_recommendations,)
+    assert args == (rs.scan_active_sessions,)
     assert kwargs["trigger"] == "interval"
     assert kwargs["minutes"] == 5
     assert kwargs["id"] == "proactive_scan"
@@ -258,12 +259,14 @@ def test_start_scheduler_registers_proactive_scan():
             new_callable=PropertyMock,
             return_value=False,
         ),
-        patch.object(rs, "list_reminders", return_value=[]),
+        patch.object(rs.session_registry, "restore_all", return_value=()),
+        patch.object(rs, "restore_scheduled_reminders") as restore,
         patch.object(rs, "schedule_proactive_scan") as proactive_scan,
         patch.object(rs.scheduler, "start") as start,
     ):
         rs.start_reminder_scheduler()
 
+    restore.assert_called_once_with(())
     proactive_scan.assert_called_once_with()
     start.assert_called_once()
 
@@ -297,12 +300,12 @@ def test_start_scheduler_preserves_existing_reminder_registration():
             new_callable=PropertyMock,
             return_value=False,
         ),
-        patch.object(rs, "list_reminders", return_value=[reminder]),
-        patch.object(rs, "schedule_reminder") as schedule_reminder,
+        patch.object(rs.session_registry, "restore_all", return_value=("restored-session",)),
+        patch.object(rs, "restore_scheduled_reminders") as restore,
         patch.object(rs, "schedule_proactive_scan"),
         patch.object(rs.scheduler, "start"),
     ):
         rs.start_reminder_scheduler()
 
-    schedule_reminder.assert_called_once_with(reminder)
+    restore.assert_called_once_with(("restored-session",))
     
