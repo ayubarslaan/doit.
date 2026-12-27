@@ -5,7 +5,11 @@ from contextlib import contextmanager
 try:
     from pycaw.pycaw import AudioUtilities
 except ImportError:
-    AudioUtilities = None
+    class _UnavailableAudioUtilities:
+        @staticmethod
+        def GetAllSessions():
+            return []
+    AudioUtilities = _UnavailableAudioUtilities()
 
 logger = logging.getLogger(__name__)
 DUCK_VOLUME = 0.25
