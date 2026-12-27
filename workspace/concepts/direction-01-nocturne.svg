@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Direction 01 — Nocturne Portal</title>
+  <desc id="desc">Cinematic dark voice-first interface with a luminous companion orb and contextual task cards.</desc>
+  <defs>
+    <radialGradient id="bg" cx="52%" cy="42%" r="80%"><stop stop-color="#24133d"/><stop offset=".58" stop-color="#100d1e"/><stop offset="1" stop-color="#08070d"/></radialGradient>
+    <radialGradient id="orb" cx="33%" cy="26%" r="75%"><stop stop-color="#fff5d8"/><stop offset=".12" stop-color="#ffb85e"/><stop offset=".38" stop-color="#e756c9"/><stop offset=".72" stop-color="#7346e9"/><stop offset="1" stop-color="#2821a0"/></radialGradient>
+    <linearGradient id="line" x1="0" x2="1"><stop stop-color="#fa9c75"/><stop offset=".52" stop-color="#c36aff"/><stop offset="1" stop-color="#62c9ff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="shadow"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="1440" height="900" rx="30" fill="url(#bg)"/>
+  <circle cx="670" cy="422" r="230" fill="#914be7" opacity=".22" filter="url(#glow)"/>
+  <path d="M0 733 Q310 655 600 724T1440 696V900H0Z" fill="#0b0913" opacity=".7"/>
+  <text x="66" y="64" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700">doit<tspan fill="#e875ed">.</tspan></text>
+  <text x="66" y="94" fill="#9e94ad" font-family="Arial,sans-serif" font-size="11" letter-spacing="2.6">YOUR VOICE COMPANION</text>
+  <rect x="1136" y="42" width="238" height="42" rx="21" fill="#ffffff0a" stroke="#ffffff22"/>
+  <text x="1157" y="68" fill="#bbb2c6" font-family="Arial,sans-serif" font-size="13">अ हिंदी</text><text x="1217" y="68" fill="#6e667a" font-family="Arial,sans-serif" font-size="13">/</text><text x="1238" y="68" fill="#fff" font-family="Arial,sans-serif" font-size="13">EN</text><text x="1304" y="68" fill="#6e667a" font-family="Arial,sans-serif" font-size="13">·</text><text x="1326" y="68" fill="#bbb2c6" font-family="Arial,sans-serif" font-size="13">ಕನ್ನಡ</text>
+  <text x="66" y="224" fill="#aa9cb9" font-family="Arial,sans-serif" font-size="13" letter-spacing="2">A QUIETER KIND OF PRODUCTIVITY</text>
+  <text x="66" y="281" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="600">Say it. I’ll keep</text><text x="66" y="338" fill="#fff" font-family="Arial,sans-serif" font-size="48" font-weight="600">the thread.</text>
+  <text x="68" y="381" fill="#b4aabd" font-family="Arial,sans-serif" font-size="16">Speak naturally. Switch languages mid-thought.</text><text x="68" y="407" fill="#b4aabd" font-family="Arial,sans-serif" font-size="16">Your plans stay connected.</text>
+  <text x="68" y="480" fill="#7c7188" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.5">JUST HEARD</text>
+  <text x="68" y="511" fill="#e6dfea" font-family="Arial,sans-serif" font-size="16">“Kal 9 baje assignment remind karna.”</text>
+  <rect x="68" y="542" width="318" height="1" fill="#ffffff1d"/><circle cx="80" cy="580" r="5" fill="#ffb25d"/><text x="98" y="585" fill="#9e94ad" font-family="Arial,sans-serif" font-size="13">Reminder ready · Tomorrow, 9:00 AM</text>
+  <ellipse cx="706" cy="422" rx="232" ry="70" fill="none" stroke="url(#line)" stroke-width="1.5" opacity=".65" transform="rotate(-23 706 422)"/>
+  <ellipse cx="706" cy="422" rx="192" ry="51" fill="none" stroke="#dca2ff" stroke-width="1" opacity=".35" transform="rotate(31 706 422)"/>
+  <circle cx="706" cy="422" r="151" fill="#ab50ed" opacity=".19" filter="url(#glow)"/>
+  <circle cx="706" cy="422" r="121" fill="url(#orb)"/>
+  <ellipse cx="670" cy="379" rx="48" ry="26" fill="#fff" opacity=".19" filter="url(#shadow)" transform="rotate(-31 670 379)"/>
+  <circle cx="836" cy="347" r="5" fill="#ffad73"/><circle cx="564" cy="510" r="3" fill="#7fdbff"/>
+  <text x="706" y="602" text-anchor="middle" fill="#b7a8c3" font-family="Arial,sans-serif" font-size="13" letter-spacing="1.3">HERE WITH YOU · HINDI + ENGLISH</text>
+  <rect x="1082" y="202" width="286" height="122" rx="22" fill="#ffffff0b" stroke="#ffffff20"/>
+  <text x="1107" y="235" fill="#80758c" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.2">TODAY, IN CONTEXT</text>
+  <text x="1107" y="267" fill="#f7f3fa" font-family="Arial,sans-serif" font-size="15">Assignment · first draft</text>
+  <text x="1107" y="294" fill="#a99db3" font-family="Arial,sans-serif" font-size="12">Due tomorrow · 2 small steps left</text>
+  <rect x="1082" y="346" width="286" height="90" rx="20" fill="#a96bff12" stroke="#c68cff40"/>
+  <circle cx="1113" cy="391" r="12" fill="#b678ff" opacity=".8"/><path d="M1110 391h6m-3-3v6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+  <text x="1138" y="385" fill="#f1eafa" font-family="Arial,sans-serif" font-size="14">Want a 20-minute focus sprint?</text><text x="1138" y="407" fill="#a99db3" font-family="Arial,sans-serif" font-size="11">Only if you say yes.</text>
+  <rect x="422" y="735" width="596" height="100" rx="30" fill="#171221" stroke="#ffffff22"/>
+  <circle cx="474" cy="785" r="25" fill="#8d49e6"/><path d="M474 773v20m-8-13v6a8 8 0 0 0 16 0v-6m-8 14v6m-7 0h14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <text x="523" y="778" fill="#eee8f3" font-family="Arial,sans-serif" font-size="16">Listening</text><text x="523" y="801" fill="#92869e" font-family="Arial,sans-serif" font-size="12">Go ahead — I’m following.</text>
+  <path d="M822 786h8l5-16 8 31 7-22 7 11h8l6-18 7 28 8-14h15" fill="none" stroke="url(#line)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="720" y="867" text-anchor="middle" fill="#695f72" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.4">01 / NOCTURNE PORTAL · IMMERSIVE + CINEMATIC</text>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Direction 02 — Story Garden</title>
+  <desc id="desc">A warm illustrated landscape where a friendly animated companion and tasks form an unfolding story.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f9e8d0"/><stop offset=".53" stop-color="#dfd8ec"/><stop offset="1" stop-color="#a4c4bb"/></linearGradient>
+    <linearGradient id="hill1" x2="0" y2="1"><stop stop-color="#8eb4a2"/><stop offset="1" stop-color="#476f69"/></linearGradient>
+    <linearGradient id="hill2" x2="0" y2="1"><stop stop-color="#567f76"/><stop offset="1" stop-color="#28494c"/></linearGradient>
+    <radialGradient id="moon"><stop stop-color="#fff8dc"/><stop offset=".5" stop-color="#f6b76c"/><stop offset="1" stop-color="#dd718a"/></radialGradient>
+    <filter id="mist"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="1440" height="900" rx="30" fill="url(#sky)"/>
+  <circle cx="1120" cy="186" r="105" fill="#fff5dc" opacity=".26" filter="url(#mist)"/><circle cx="1120" cy="186" r="65" fill="url(#moon)" opacity=".9"/>
+  <path d="M0 430 Q180 340 360 436T730 390T1100 425T1440 360V900H0Z" fill="#b5b7bf" opacity=".52"/>
+  <path d="M0 510 Q170 390 370 495T800 475T1200 490T1440 450V900H0Z" fill="url(#hill1)"/>
+  <path d="M0 657 Q245 526 470 642T920 612T1440 600V900H0Z" fill="url(#hill2)"/>
+  <path d="M0 754 Q220 656 460 740T900 717T1440 700V900H0Z" fill="#203d43"/>
+  <g opacity=".55" fill="#fff4dc"><circle cx="194" cy="170" r="2"/><circle cx="312" cy="220" r="2"/><circle cx="550" cy="140" r="1.6"/><circle cx="870" cy="218" r="2"/><circle cx="1290" cy="328" r="2"/><circle cx="970" cy="110" r="1.4"/></g>
+  <rect x="50" y="36" width="1340" height="64" rx="25" fill="#fbf8f1c9" stroke="#ffffffa8"/>
+  <text x="78" y="77" fill="#263e40" font-family="Arial,sans-serif" font-size="24" font-weight="700">doit<tspan fill="#cc735c">.</tspan></text>
+  <text x="205" y="75" fill="#637373" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">A COMPANION FOR THE THINGS YOU’RE BECOMING</text>
+  <text x="1130" y="76" fill="#436061" font-family="Arial,sans-serif" font-size="13">हिंदी  ·  English  ·  ગુજરાતી⌄</text>
+  <text x="76" y="187" fill="#426466" font-family="Arial,sans-serif" font-size="12" letter-spacing="2">YOUR DAY, ONE CHAPTER AT A TIME</text>
+  <text x="76" y="238" fill="#243f42" font-family="Arial,sans-serif" font-size="39" font-weight="600">Let’s make room</text><text x="76" y="286" fill="#243f42" font-family="Arial,sans-serif" font-size="39" font-weight="600">for what matters.</text>
+  <text x="78" y="324" fill="#526c6c" font-family="Arial,sans-serif" font-size="15">A calm voice, a clear next step, and a little company.</text>
+  <rect x="76" y="362" width="305" height="100" rx="24" fill="#fbf8f0d9" stroke="#fff9ed"/>
+  <text x="100" y="394" fill="#80918a" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.4">CHAPTER 03 · TODAY</text><text x="100" y="423" fill="#2f4c4d" font-family="Arial,sans-serif" font-size="15">One thing at a time.</text><text x="100" y="444" fill="#738582" font-family="Arial,sans-serif" font-size="11">Your plans can change with you.</text>
+  <path d="M423 477 C510 431 560 407 626 417 C690 427 734 460 800 432" fill="none" stroke="#f4d6a7" stroke-width="2" stroke-dasharray="3 10" opacity=".8"/>
+  <circle cx="530" cy="427" r="9" fill="#f6dda7"/><circle cx="782" cy="438" r="9" fill="#f6dda7"/>
+  <circle cx="650" cy="415" r="104" fill="#ffce8b" opacity=".25" filter="url(#soft)"/>
+  <circle cx="650" cy="415" r="80" fill="url(#moon)"/>
+  <ellipse cx="626" cy="388" rx="30" ry="18" fill="#fff" opacity=".28" transform="rotate(-30 626 388)"/>
+  <path d="M619 418q8 7 16 0M657 418q8 7 16 0M640 441q10 8 20 0" fill="none" stroke="#784e52" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="650" cy="513" rx="92" ry="16" fill="#172e34" opacity=".2" filter="url(#soft)"/>
+  <rect x="938" y="365" width="385" height="126" rx="26" fill="#f8f5ebeb" stroke="#fffdf5"/>
+  <circle cx="976" cy="405" r="13" fill="#c47d62"/><path d="M970 405l4 4 8-9" fill="none" stroke="#fff" stroke-width="2"/>
+  <text x="1001" y="406" fill="#3c5655" font-family="Arial,sans-serif" font-size="13">A small promise to yourself</text>
+  <text x="970" y="444" fill="#294649" font-family="Arial,sans-serif" font-size="17">Finish the assignment outline</text>
+  <text x="970" y="470" fill="#718280" font-family="Arial,sans-serif" font-size="12">Tomorrow · 9:00 AM · 2 gentle steps</text>
+  <rect x="994" y="531" width="300" height="66" rx="20" fill="#2b4d4b" opacity=".94"/><text x="1020" y="558" fill="#e8eee2" font-family="Arial,sans-serif" font-size="13">The first step is only 10 minutes.</text><text x="1020" y="579" fill="#b9cdc1" font-family="Arial,sans-serif" font-size="11">Want to start together?</text>
+  <rect x="387" y="735" width="666" height="103" rx="30" fill="#f8f5ecf2" stroke="#fffdf6"/>
+  <circle cx="441" cy="787" r="25" fill="#c7795f"/><path d="M441 775v19m-8-12v5a8 8 0 0 0 16 0v-5m-8 13v6m-7 0h14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <text x="487" y="779" fill="#345052" font-family="Arial,sans-serif" font-size="15">I’m listening</text><text x="487" y="803" fill="#78908b" font-family="Arial,sans-serif" font-size="12">“Kal 9 baje… okay, I’ve got it.”</text>
+  <path d="M797 786h8l5-13 8 27 8-20 7 12h8l6-16 8 24 7-14h18" fill="none" stroke="#c7795f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="992" cy="787" r="17" fill="#e7e4d8"/><path d="M987 787h10m-5-5v10" stroke="#536b68" stroke-width="1.7" stroke-linecap="round"/>
+  <text x="720" y="873" text-anchor="middle" fill="#c7d7cb" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.4">02 / STORY GARDEN · WARM + NARRATIVE</text>
+</svg>

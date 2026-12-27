@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Direction 03 — Living Studio</title>
+  <desc id="desc">A premium voice workspace with a cinematic companion pane and direct, editable task execution.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#10151b"/><stop offset=".58" stop-color="#111b20"/><stop offset="1" stop-color="#0b1116"/></linearGradient>
+    <radialGradient id="scene" cx="50%" cy="46%" r="65%"><stop stop-color="#344e52"/><stop offset=".54" stop-color="#1c3037"/><stop offset="1" stop-color="#11191f"/></radialGradient>
+    <radialGradient id="orb" cx="32%" cy="24%"><stop stop-color="#f9e8c4"/><stop offset=".17" stop-color="#ffb06c"/><stop offset=".52" stop-color="#ea6685"/><stop offset="1" stop-color="#764fd6"/></radialGradient>
+    <linearGradient id="accent" x2="1"><stop stop-color="#f2a16f"/><stop offset="1" stop-color="#94d8cb"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <rect width="1440" height="900" rx="30" fill="url(#bg)"/>
+  <rect x="24" y="24" width="1392" height="64" rx="20" fill="#ffffff06" stroke="#ffffff12"/>
+  <text x="52" y="64" fill="#f3f1ed" font-family="Arial,sans-serif" font-size="23" font-weight="700">doit<tspan fill="#e58c6b">.</tspan></text>
+  <text x="177" y="61" fill="#819095" font-family="Arial,sans-serif" font-size="12" letter-spacing="1.5">LIVING STUDIO</text>
+  <circle cx="1234" cy="56" r="4" fill="#8dd4ba"/><text x="1248" y="61" fill="#9eadaf" font-family="Arial,sans-serif" font-size="12">Session ready</text>
+  <rect x="1334" y="38" width="58" height="36" rx="18" fill="#ffffff0b" stroke="#ffffff1a"/><text x="1348" y="61" fill="#dce7e4" font-family="Arial,sans-serif" font-size="11">हिंदी⌄</text>
+  <rect x="24" y="110" width="605" height="746" rx="28" fill="url(#scene)" stroke="#ffffff12"/>
+  <circle cx="320" cy="372" r="175" fill="#e57891" opacity=".16" filter="url(#glow)"/>
+  <path d="M25 581 Q184 492 334 574T628 542V856H25Z" fill="#203b40"/>
+  <path d="M25 693 Q176 606 335 679T629 665V856H25Z" fill="#172d32"/>
+  <path d="M25 777 Q220 701 420 768T629 746V856H25Z" fill="#13262c"/>
+  <circle cx="323" cy="348" r="113" fill="url(#orb)"/>
+  <ellipse cx="287" cy="313" rx="34" ry="20" fill="#fff" opacity=".2" transform="rotate(-32 287 313)"/>
+  <path d="M290 357q8 6 16 0m34 0q8 6 16 0m-43 24q10 7 19 0" stroke="#553f51" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M209 349 C235 233 425 231 450 348" fill="none" stroke="url(#accent)" stroke-width="1.8" opacity=".65"/><circle cx="447" cy="347" r="4" fill="#ffb77a"/>
+  <text x="58" y="158" fill="#8fa1a2" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.5">YOUR COMPANION</text>
+  <text x="58" y="532" fill="#eff2eb" font-family="Arial,sans-serif" font-size="29" font-weight="600">I’m with you.</text>
+  <text x="58" y="561" fill="#9caeb0" font-family="Arial,sans-serif" font-size="14">Tell me what you need. We’ll make the next step clear.</text>
+  <rect x="58" y="605" width="537" height="111" rx="20" fill="#0d171c99" stroke="#ffffff1b"/>
+  <text x="82" y="634" fill="#72868b" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.2">LIVE TRANSCRIPT · HINGLISH</text>
+  <text x="82" y="668" fill="#e7eeea" font-family="Arial,sans-serif" font-size="16">“Yaar, kal assignment complete karna hai.</text><text x="82" y="693" fill="#e7eeea" font-family="Arial,sans-serif" font-size="16">Remind me at 9 AM.”</text>
+  <rect x="58" y="742" width="537" height="70" rx="22" fill="#1a292e" stroke="#ffffff18"/>
+  <circle cx="96" cy="777" r="21" fill="#e08a6b"/><path d="M96 767v16m-7-10v4a7 7 0 0 0 14 0v-4m-7 11v5m-6 0h12" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <text x="134" y="774" fill="#ecf1ed" font-family="Arial,sans-serif" font-size="14">Listening</text><text x="134" y="794" fill="#8fa1a2" font-family="Arial,sans-serif" font-size="11">Hindi + English · auto-detected</text>
+  <path d="M486 777h7l5-12 7 25 7-18 6 10h7l5-14 7 20 7-11h10" fill="none" stroke="url(#accent)" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="653" y="110" width="763" height="746" rx="28" fill="#131b20" stroke="#ffffff12"/>
+  <text x="694" y="158" fill="#edf0eb" font-family="Arial,sans-serif" font-size="24" font-weight="600">Today</text><text x="694" y="184" fill="#809093" font-family="Arial,sans-serif" font-size="12">A simple plan, shaped around your day</text>
+  <rect x="1275" y="132" width="98" height="35" rx="17" fill="#ffffff08" stroke="#ffffff18"/><text x="1296" y="154" fill="#b5c2bf" font-family="Arial,sans-serif" font-size="11">All tasks⌄</text>
+  <rect x="694" y="220" width="681" height="136" rx="22" fill="#1c292e" stroke="#ffffff19"/>
+  <circle cx="730" cy="258" r="13" fill="#75c6ad" opacity=".9"/><path d="M724 258l4 4 8-9" fill="none" stroke="#10251f" stroke-width="2"/>
+  <text x="759" y="261" fill="#8fa19f" font-family="Arial,sans-serif" font-size="11" letter-spacing="1">REMINDER CREATED · TOMORROW</text>
+  <text x="730" y="302" fill="#f1f2ed" font-family="Arial,sans-serif" font-size="19">Complete the assignment</text><text x="730" y="330" fill="#9eaeac" font-family="Arial,sans-serif" font-size="12">9:00 AM · High priority · 2 steps</text>
+  <rect x="1252" y="280" width="92" height="35" rx="17" fill="#9cd9c117" stroke="#8fd1b642"/><text x="1270" y="302" fill="#a5d8c6" font-family="Arial,sans-serif" font-size="11">Edit plan</text>
+  <text x="694" y="402" fill="#809093" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.4">CONVERSATION THREAD</text>
+  <rect x="862" y="425" width="480" height="73" rx="20" fill="#26373b"/>
+  <text x="888" y="453" fill="#dbe4df" font-family="Arial,sans-serif" font-size="13">Got it. I’ll remind you at 9 tomorrow morning.</text><text x="888" y="478" fill="#90a39f" font-family="Arial,sans-serif" font-size="11">And we can break it into two steps when you’re ready.</text>
+  <rect x="700" y="526" width="390" height="59" rx="18" fill="#1e3032" stroke="#ffffff12"/><text x="723" y="562" fill="#d8e1dc" font-family="Arial,sans-serif" font-size="13">“Thanks, that’s perfect.”</text>
+  <rect x="694" y="625" width="681" height="98" rx="22" fill="#192328" stroke="#ffffff1b"/>
+  <text x="720" y="657" fill="#829397" font-family="Arial,sans-serif" font-size="10" letter-spacing="1.2">SAY OR TYPE · SWITCH LANGUAGES ANYTIME</text>
+  <text x="720" y="692" fill="#718186" font-family="Arial,sans-serif" font-size="14">Ask for a next step…</text>
+  <circle cx="1318" cy="674" r="25" fill="#e08a6b"/><path d="M1318 663v18m-8-12v6a8 8 0 0 0 16 0v-6m-8 14v5m-7 0h14" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <rect x="694" y="752" width="681" height="57" rx="18" fill="#ffffff05"/><text x="719" y="777" fill="#95a5a3" font-family="Arial,sans-serif" font-size="12">No external action happens without your approval.</text><circle cx="1335" cy="781" r="6" fill="#8ed2b8"/>
+  <text x="720" y="881" text-anchor="middle" fill="#53656a" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.4">03 / LIVING STUDIO · FOCUSED + ACTIONABLE</text>
+</svg>
