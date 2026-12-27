@@ -25,6 +25,7 @@ def test_play_audio_uses_ducking_and_removes_temp_file(monkeypatch):
         playback_calls.append((path, flags))
         assert Path(path).read_bytes() == b"fake wav audio"
 
+    monkeypatch.setattr(speech_playback, "_LOCAL_PLAYBACK_AVAILABLE", True)
     monkeypatch.setattr(
         speech_playback,
         "audio_ducking",
@@ -46,6 +47,7 @@ def test_play_audio_uses_ducking_and_removes_temp_file(monkeypatch):
 
 def test_temp_file_removed_when_playback_fails(monkeypatch):
     created_paths = []
+    monkeypatch.setattr(speech_playback, "_LOCAL_PLAYBACK_AVAILABLE", True)
 
     class FakeDucking:
         def __enter__(self):

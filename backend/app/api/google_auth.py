@@ -140,11 +140,18 @@ async def google_callback(request: Request):
             code_verifier=oauth_data["code_verifier"],
         )
 
-        # Keep only the short-lived access token in the active session. A new
-        # session requires the user to complete Google OAuth again.
-        credentials.refresh_token = None
-
         email = get_google_email(credentials)
+
+        # Google can omit refresh_token on later grants. Preserve the existing
+        # encrypted refresh token so a reconnect does not silently expire.
+        if not credentials.refresh_token:
+            existing = get_google_account(oauth_data["user_id"], email)
+            if existing:
+                previous = Credentials.from_authorized_user_info(
+                    json.loads(existing["credentials_json"]),
+                    scopes=existing["scopes"],
+                )
+                credentials.refresh_token = previous.refresh_token
 
         save_google_account(
             user_id=oauth_data["user_id"],

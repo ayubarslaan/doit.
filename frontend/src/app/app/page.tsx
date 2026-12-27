@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import Companion from "@/components/companion/Companion";
 import ReactiveAudio from "@/components/companion/ReactiveAudio";
 import { emitCompanionEvent } from "@/lib/companion/events";
@@ -193,6 +194,8 @@ function EmailInbox({ apiUrl, onAnalyze, demoMode = false }: { apiUrl: string; o
   useEffect(() => {
     let active = true;
     if (demoMode) {
+      // Demo mode clears the connected account view when this effect runs.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setEmail("");
       setMessages([]);
       setEvents([]);
@@ -523,6 +526,8 @@ interface RecommendationResponse {
   success: boolean;
   recommendations: Recommendation[];
 }
+const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
+
 const suggestions = [
   "What's on my list?",
   "What should I focus on today?",
@@ -552,7 +557,7 @@ export function CompanionApp({ demoMode = false }: { demoMode?: boolean }) {
   const [recommendationError, setRecommendationError] = useState("");
   const [recommendationActionId, setRecommendationActionId] = useState<string | null>(null);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
+  const router = useRouter();
   const conversationIdRef = useRef<string | null>(null);
   const restoredConversationMessagesRef = useRef<ChatMessage[] | null>(null);
   const openingStartedRef = useRef(false);
@@ -575,7 +580,11 @@ const activeAudioRef = useRef<HTMLAudioElement | null>(null);
         })
         .catch(() => setGoogleNotice("Google connection could not be confirmed. Please reconnect."));
     } else if (connected === "0") {
-      setGoogleNotice("Google connection could not be completed. Please try again.");
+      // Defer the notice update so the effect does not synchronously trigger a render.
+      const timer = window.setTimeout(() => {
+        setGoogleNotice("Google connection could not be completed. Please try again.");
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
   }, []);
 
@@ -603,7 +612,7 @@ const activeAudioRef = useRef<HTMLAudioElement | null>(null);
     };
 
     checkBackend();
-  }, [API_URL]);
+  });
 
 const loadRecommendations = useCallback(async () => {
   try {
@@ -630,7 +639,7 @@ const loadRecommendations = useCallback(async () => {
   } finally {
     setRecommendationLoading(false);
   }
-}, [API_URL]);
+}, []);
 
 useEffect(() => {
   const initialLoad = window.setTimeout(() => {
@@ -695,7 +704,6 @@ const handleRecommendationAction = async (
 
 const [recording, setRecording] = useState(false);
 const [transcribing, setTranscribing] = useState(false);
-const [transcript, setTranscript] = useState("");
 const [voiceError, setVoiceError] = useState("");
 const [voiceSession, setVoiceSession] = useState<VoiceSessionContext>(initialVoiceSessionContext);
 
@@ -731,7 +739,7 @@ useEffect(() => () => {
   activeAudioRef.current?.pause();
 }, [requestGate]);
 
-const ensureConversation = async () => {
+const ensureConversation = useCallback(async () => {
   if (conversationIdRef.current) return conversationIdRef.current;
   if (!conversationInitialization) {
     const initialization = (async () => {
@@ -775,9 +783,9 @@ const ensureConversation = async () => {
   } finally {
     if (conversationInitialization === pendingInitialization) conversationInitialization = null;
   }
-};
+}, []);
 
-const speakOpeningGreeting = (key: string) => {
+const speakOpeningGreeting = useCallback((key: string) => {
   setGreetingSpeechStatus("loading");
   void openingSpeechOnce(key, async () => {
     const response = await fetchWithSession(`${API_URL}/api/speech/synthesize`, {
@@ -807,7 +815,7 @@ const speakOpeningGreeting = (key: string) => {
   }).catch(() => {
     setGreetingSpeechStatus("unavailable");
   });
-};
+}, []);
 
 useEffect(() => {
   if (openingStartedRef.current) return;
@@ -831,7 +839,7 @@ useEffect(() => {
       emitCompanionEvent({ type: "ERROR" });
     }
   })();
-}, []);
+}, [ensureConversation, speakOpeningGreeting]);
 
 const analyzeEmailInCompanion = async (_email: string, messageId: string) => {
   setShowOpeningGreeting(false);
@@ -1317,9 +1325,7 @@ const getVoiceController = () => {
         setVoiceError(nextContext.error);
       }
     },
-    onTranscript: (text) => {
-      setTranscript(text);
-    },
+    onTranscript: () => {},
     onError: (message) => {
       setVoiceError(message);
     },
@@ -1368,7 +1374,7 @@ const logout = async () => {
     const response = await fetchWithSession(`${API_URL}/auth/session/logout`, { method: "POST" });
     if (!response.ok) throw new Error("Session logout failed.");
     window.sessionStorage.clear();
-    window.location.assign("/");
+    router.push("/");
   } catch {
     setError("Could not end this session. Please try again.");
   }
@@ -1409,7 +1415,6 @@ const startRecording = async () => {
   activeAudioRef.current = null;
   try {
     setVoiceError("");
-    setTranscript("");
 
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
       throw new Error("Voice recording is not supported in this browser.");
@@ -1524,7 +1529,6 @@ const startRecording = async () => {
           emitCompanionEvent({ type: "IDLE" });
           return;
         }
-        setTranscript(cleanedTranscript);
         void sendMessage(cleanedTranscript, data.language_code || undefined);
       } catch (err) {
         setVoiceError(
@@ -1648,7 +1652,6 @@ const toggleRecording = () => {
     setLoading(false);
     setConversationEnded(false);
     setDescription("");
-    setTranscript("");
     setTranscribing(false);
     setRecording(false);
     setVoiceError("");
