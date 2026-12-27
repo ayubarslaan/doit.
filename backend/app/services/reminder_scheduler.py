@@ -157,7 +157,7 @@ def scan_active_sessions():
 
 def restore_scheduled_reminders(session_ids=None):
     """Re-register scheduled reminders after a backend restart."""
-    for session_id in session_registry.active_ids():
+    for session_id in (session_ids if session_ids is not None else session_registry.active_ids()):
         token = current_session_id.set(session_id)
         try:
             initialize_database()
