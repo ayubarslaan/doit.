@@ -580,8 +580,11 @@ const activeAudioRef = useRef<HTMLAudioElement | null>(null);
         })
         .catch(() => setGoogleNotice("Google connection could not be confirmed. Please reconnect."));
     } else if (connected === "0") {
-      // Reflect the OAuth redirect result in the UI.
-      setGoogleNotice("Google connection could not be completed. Please try again.");
+      // Defer the notice update so the effect does not synchronously trigger a render.
+      const timer = window.setTimeout(() => {
+        setGoogleNotice("Google connection could not be completed. Please try again.");
+      }, 0);
+      return () => window.clearTimeout(timer);
     }
   }, []);
 
