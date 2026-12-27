@@ -637,7 +637,7 @@ const loadRecommendations = useCallback(async () => {
   } finally {
     setRecommendationLoading(false);
   }
-}, [API_URL]);
+}, []);
 
 useEffect(() => {
   const initialLoad = window.setTimeout(() => {
@@ -813,7 +813,7 @@ const speakOpeningGreeting = useCallback((key: string) => {
   }).catch(() => {
     setGreetingSpeechStatus("unavailable");
   });
-}, []);
+}, [ensureConversation, speakOpeningGreeting]);
 
 useEffect(() => {
   if (openingStartedRef.current) return;
@@ -1528,7 +1528,6 @@ const startRecording = async () => {
           emitCompanionEvent({ type: "IDLE" });
           return;
         }
-        setTranscript(cleanedTranscript);
         void sendMessage(cleanedTranscript, data.language_code || undefined);
       } catch (err) {
         setVoiceError(
@@ -1652,7 +1651,6 @@ const toggleRecording = () => {
     setLoading(false);
     setConversationEnded(false);
     setDescription("");
-    setTranscript("");
     setTranscribing(false);
     setRecording(false);
     setVoiceError("");
