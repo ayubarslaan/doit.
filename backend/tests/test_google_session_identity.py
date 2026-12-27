@@ -52,7 +52,7 @@ def test_status_returns_only_the_verified_google_identity(monkeypatch):
     assert result["accounts"][0]["email"] == email
 
 
-def test_oauth_callback_does_not_persist_a_google_refresh_token(monkeypatch):
+def test_oauth_callback_preserves_google_refresh_token(monkeypatch):
     credentials = SimpleNamespace(refresh_token="refresh-secret", scopes=["openid"], id_token="id-token")
     saved = {}
     monkeypatch.setattr(google_auth, "initialize_google_storage", lambda: None)
@@ -70,6 +70,6 @@ def test_oauth_callback_does_not_persist_a_google_refresh_token(monkeypatch):
     response = asyncio.run(google_auth.google_callback(request))
 
     assert response.status_code == 303
-    assert credentials.refresh_token is None
-    assert json.loads(saved["credentials_json"]) == {"refresh_token": None}
+    assert credentials.refresh_token == "refresh-secret"
+    assert json.loads(saved["credentials_json"]) == {"refresh_token": "refresh-secret"}
     assert "person@example.com" not in response.headers["location"]
