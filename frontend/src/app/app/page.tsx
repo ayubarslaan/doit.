@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import Companion from "@/components/companion/Companion";
 import ReactiveAudio from "@/components/companion/ReactiveAudio";
 import { emitCompanionEvent } from "@/lib/companion/events";
@@ -157,7 +158,7 @@ function VideoTranscriptCard({
   conversationId: string | null;
   onComplete: (assistant: ChatMessage) => void;
 }) {
-  const [transcript, setTranscript] = useState("");
+  const [, setTranscript] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   if (capability.status !== "transcript_unavailable") return null;
@@ -525,6 +526,8 @@ interface RecommendationResponse {
   success: boolean;
   recommendations: Recommendation[];
 }
+const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
+
 const suggestions = [
   "What's on my list?",
   "What should I focus on today?",
@@ -554,7 +557,7 @@ export function CompanionApp({ demoMode = false }: { demoMode?: boolean }) {
   const [recommendationError, setRecommendationError] = useState("");
   const [recommendationActionId, setRecommendationActionId] = useState<string | null>(null);
 
-  const API_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "http://127.0.0.1:8000";
+  const router = useRouter();
   const conversationIdRef = useRef<string | null>(null);
   const restoredConversationMessagesRef = useRef<ChatMessage[] | null>(null);
   const openingStartedRef = useRef(false);
@@ -581,7 +584,7 @@ const activeAudioRef = useRef<HTMLAudioElement | null>(null);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setGoogleNotice("Google connection could not be completed. Please try again.");
     }
-  }, []);
+  }, [API_URL]);
 
   useEffect(() => {
     if (!googleNotice) return;
@@ -835,7 +838,7 @@ useEffect(() => {
       emitCompanionEvent({ type: "ERROR" });
     }
   })();
-}, []);
+}, [ensureConversation, speakOpeningGreeting]);
 
 const analyzeEmailInCompanion = async (_email: string, messageId: string) => {
   setShowOpeningGreeting(false);
@@ -1372,7 +1375,7 @@ const logout = async () => {
     const response = await fetchWithSession(`${API_URL}/auth/session/logout`, { method: "POST" });
     if (!response.ok) throw new Error("Session logout failed.");
     window.sessionStorage.clear();
-    window.location.assign("/");
+    router.push("/");
   } catch {
     setError("Could not end this session. Please try again.");
   }
