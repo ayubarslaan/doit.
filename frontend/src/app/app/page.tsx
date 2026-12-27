@@ -158,7 +158,7 @@ function VideoTranscriptCard({
   conversationId: string | null;
   onComplete: (assistant: ChatMessage) => void;
 }) {
-  const [, setTranscript] = useState("");
+  const [transcript, setTranscript] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   if (capability.status !== "transcript_unavailable") return null;
@@ -584,7 +584,7 @@ const activeAudioRef = useRef<HTMLAudioElement | null>(null);
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setGoogleNotice("Google connection could not be completed. Please try again.");
     }
-  }, [API_URL]);
+  });
 
   useEffect(() => {
     if (!googleNotice) return;
@@ -702,7 +702,6 @@ const handleRecommendationAction = async (
 
 const [recording, setRecording] = useState(false);
 const [transcribing, setTranscribing] = useState(false);
-const [transcript, setTranscript] = useState("");
 const [voiceError, setVoiceError] = useState("");
 const [voiceSession, setVoiceSession] = useState<VoiceSessionContext>(initialVoiceSessionContext);
 
@@ -738,7 +737,7 @@ useEffect(() => () => {
   activeAudioRef.current?.pause();
 }, [requestGate]);
 
-const ensureConversation = async () => {
+const ensureConversation = useCallback(async () => {
   if (conversationIdRef.current) return conversationIdRef.current;
   if (!conversationInitialization) {
     const initialization = (async () => {
@@ -782,9 +781,9 @@ const ensureConversation = async () => {
   } finally {
     if (conversationInitialization === pendingInitialization) conversationInitialization = null;
   }
-};
+}, []);
 
-const speakOpeningGreeting = (key: string) => {
+const speakOpeningGreeting = useCallback((key: string) => {
   setGreetingSpeechStatus("loading");
   void openingSpeechOnce(key, async () => {
     const response = await fetchWithSession(`${API_URL}/api/speech/synthesize`, {
@@ -814,7 +813,7 @@ const speakOpeningGreeting = (key: string) => {
   }).catch(() => {
     setGreetingSpeechStatus("unavailable");
   });
-};
+}, []);
 
 useEffect(() => {
   if (openingStartedRef.current) return;
@@ -838,7 +837,7 @@ useEffect(() => {
       emitCompanionEvent({ type: "ERROR" });
     }
   })();
-}, [ensureConversation, speakOpeningGreeting]);
+}, []);
 
 const analyzeEmailInCompanion = async (_email: string, messageId: string) => {
   setShowOpeningGreeting(false);
@@ -1325,7 +1324,6 @@ const getVoiceController = () => {
       }
     },
     onTranscript: (text) => {
-      setTranscript(text);
     },
     onError: (message) => {
       setVoiceError(message);
@@ -1416,7 +1414,6 @@ const startRecording = async () => {
   activeAudioRef.current = null;
   try {
     setVoiceError("");
-    setTranscript("");
 
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
       throw new Error("Voice recording is not supported in this browser.");
