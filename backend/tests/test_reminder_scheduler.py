@@ -127,12 +127,12 @@ def test_trigger_reminder_updates_and_starts_alarm():
         patch.object(rs, "get_reminder", return_value=reminder),
         patch.object(rs, "mark_reminder_triggered", return_value=True),
         patch.object(rs, "start_alarm_sound") as start_alarm,
-        patch.object(rs, "Notification") as notification,
+        patch.object(rs, "_show_notification") as notification,
     ):
         rs.trigger_reminder(reminder["id"])
 
     start_alarm.assert_called_once_with(reminder["id"])
-    notification.assert_called_once()
+    notification.assert_called_once_with(reminder["title"])
 
 
 def test_trigger_missing_reminder_does_nothing():
