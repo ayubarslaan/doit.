@@ -8,7 +8,14 @@ from zoneinfo import ZoneInfo
 try:
     import winsound
 except ImportError:
-    winsound = None
+    class _UnavailableWinSound:
+        SND_FILENAME = 1
+        SND_ASYNC = 2
+        SND_LOOP = 8
+        @staticmethod
+        def PlaySound(*args, **kwargs):
+            return None
+    winsound = _UnavailableWinSound()
 
 try:
     from winotify import Notification, audio
