@@ -193,6 +193,8 @@ function EmailInbox({ apiUrl, onAnalyze, demoMode = false }: { apiUrl: string; o
   useEffect(() => {
     let active = true;
     if (demoMode) {
+      // Demo mode clears the connected account view when this effect runs.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setEmail("");
       setMessages([]);
       setEvents([]);
@@ -575,6 +577,8 @@ const activeAudioRef = useRef<HTMLAudioElement | null>(null);
         })
         .catch(() => setGoogleNotice("Google connection could not be confirmed. Please reconnect."));
     } else if (connected === "0") {
+      // Reflect the OAuth redirect result in the UI.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setGoogleNotice("Google connection could not be completed. Please try again.");
     }
   }, []);
