@@ -27,6 +27,7 @@ def test_play_audio_uses_ducking_and_removes_temp_file(monkeypatch):
 
     monkeypatch.setattr(speech_playback, "_LOCAL_PLAYBACK_AVAILABLE", True)
     monkeypatch.setattr(speech_playback, "_LOCAL_PLAYBACK_AVAILABLE", True)
+    monkeypatch.setattr(speech_playback, "_LOCAL_PLAYBACK_AVAILABLE", True)
     monkeypatch.setattr(
         speech_playback,
         "audio_ducking",
