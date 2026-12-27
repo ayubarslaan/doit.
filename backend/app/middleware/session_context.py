@@ -1,4 +1,4 @@
-"""HTTP-only cookie sessions backed by a per-session in-memory SQLite DB."""
+"""HTTP-only cookie sessions backed by persistent per-session SQLite files."""
 from __future__ import annotations
 
 import os
@@ -32,7 +32,7 @@ class SessionContextMiddleware:
 
         token = current_session_id.set(session_id)
         if new_session:
-            # Tables are created inside this session's in-memory database.
+            # Initialize schema inside this session's persistent database.
             from app.database.store import initialize_database
             initialize_database()
 
